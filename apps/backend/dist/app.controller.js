@@ -12,13 +12,23 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppController = void 0;
 const common_1 = require("@nestjs/common");
 const app_service_1 = require("./app.service");
+const prisma_service_1 = require("./database/prisma/prisma.service");
 let AppController = class AppController {
     appService;
-    constructor(appService) {
+    prismaService;
+    constructor(appService, prismaService) {
         this.appService = appService;
+        this.prismaService = prismaService;
     }
     getHello() {
         return this.appService.getHello();
+    }
+    async checkDatabase() {
+        await this.prismaService.$queryRaw `SELECT 1`;
+        return {
+            success: true,
+            message: 'Database connection successful',
+        };
     }
 };
 exports.AppController = AppController;
@@ -28,8 +38,15 @@ __decorate([
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", String)
 ], AppController.prototype, "getHello", null);
+__decorate([
+    (0, common_1.Get)('health/database'),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", Promise)
+], AppController.prototype, "checkDatabase", null);
 exports.AppController = AppController = __decorate([
     (0, common_1.Controller)(),
-    __metadata("design:paramtypes", [app_service_1.AppService])
+    __metadata("design:paramtypes", [app_service_1.AppService,
+        prisma_service_1.PrismaService])
 ], AppController);
 //# sourceMappingURL=app.controller.js.map

@@ -3,10 +3,16 @@ Object.defineProperty(exports, "__esModule", { value: true });
 require("dotenv/config");
 const core_1 = require("@nestjs/core");
 const app_module_1 = require("./app.module");
+const index_js_1 = require("@nestjs/common/pipes/index.js");
 async function bootstrap() {
     const app = await core_1.NestFactory.create(app_module_1.AppModule, {
         instrument: app_module_1.ObserveInstrument,
     });
+    app.useGlobalPipes(new index_js_1.ValidationPipe({
+        whitelist: true,
+        transform: true,
+        forbidNonWhitelisted: true,
+    }));
     await app.listen(process.env.PORT ?? 3001);
 }
 void bootstrap();

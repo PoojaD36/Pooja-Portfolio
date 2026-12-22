@@ -10,7 +10,9 @@ export declare const NullTypes: {
 export declare const DbNull: import("@prisma/client/runtime/client").DbNullClass;
 export declare const JsonNull: import("@prisma/client/runtime/client").JsonNullClass;
 export declare const AnyNull: import("@prisma/client/runtime/client").AnyNullClass;
-export declare const ModelName: {};
+export declare const ModelName: {
+    readonly Admin: "Admin";
+};
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
 export declare const TransactionIsolationLevel: {
     readonly ReadUncommitted: "ReadUncommitted";
@@ -19,3 +21,23 @@ export declare const TransactionIsolationLevel: {
     readonly Serializable: "Serializable";
 };
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel];
+export declare const AdminScalarFieldEnum: {
+    readonly id: "id";
+    readonly name: "name";
+    readonly email: "email";
+    readonly password: "password";
+    readonly isActive: "isActive";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
+};
+export type AdminScalarFieldEnum = (typeof AdminScalarFieldEnum)[keyof typeof AdminScalarFieldEnum];
+export declare const SortOrder: {
+    readonly asc: "asc";
+    readonly desc: "desc";
+};
+export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder];
+export declare const QueryMode: {
+    readonly default: "default";
+    readonly insensitive: "insensitive";
+};
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode];

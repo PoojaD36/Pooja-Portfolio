@@ -1,5 +1,13 @@
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto/login.dto';
+interface AuthenticatedRequest extends Request {
+    user: {
+        id: string;
+        name: string;
+        email: string;
+        isActive: boolean;
+    };
+}
 export declare class AuthController {
     private readonly authService;
     constructor(authService: AuthService);
@@ -15,4 +23,15 @@ export declare class AuthController {
             };
         };
     }>;
+    getProfile(request: AuthenticatedRequest): {
+        success: boolean;
+        message: string;
+        data: {
+            id: string;
+            name: string;
+            email: string;
+            isActive: boolean;
+        };
+    };
 }
+export {};
